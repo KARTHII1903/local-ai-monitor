@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local AI Monitor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#51f7ed"/><stop offset="1" stop-color="#367cff"/></linearGradient></defs><path d="M3 22 11 8l7 12L25 8l8 14M6 28l5-9 5 9h4l5-9 5 9" stroke="url(#g)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Local AI Monitor</div>
+<nav><button id="overview" class="active"><i data-i="grid"></i>Overview</button><button id="requests"><i data-i="list"></i>Request log</button></nav>
+<div class="right"><span class="badge" id="state" role="status">Connecting</span><button class="square" id="settings" aria-label="Connection details" title="Connection details"><i data-i="settings"></i></button></div>
+</div></header>
+<main class="wrap">
+<section class="title">
+<div><h1 id="heading">Gateway overview</h1><div class="model"><i data-i="box"></i><span id="modelName">qwen2.5:3b</span><span>/</span><span id="contextLabel">Ollama</span></div></div>
+<div class="actions"><span id="time"></span><button id="pause" class="outline"><i data-i="pause"></i>Live · 5s</button><button id="refresh" class="square outline" title="Refresh now" aria-label="Refresh now"><i data-i="refresh"></i></button><button id="replay" class="outline accent" hidden>Replay log</button><button id="run" class="outline accent" hidden>Run cache test</button><button id="export" class="outline"><i data-i="download"></i>Export CSV</button></div>
+</section>
+<div id="notice" role="status" hidden></div>
+<div id="pairResult" hidden role="status"></div>
+<div id="summary">
+<section id="cards" class="grid"></section>
+<section class="panels">
+<article class="performance">
+<div class="row"><h2>Request performance</h2>
+<div class="chart-tools"><select id="series" aria-label="Chart metric"><option value="latency">Latency</option><option value="speed">Tokens/s</option><option value="util">Hardware</option></select><select id="limit" aria-label="Number of recent measurements"><option value="10">Last 10</option><option value="30" selected>Last 30</option><option value="100">Last 100</option></select></div></div>
+<div class="legend" id="legend"></div>
+<div id="plot"></div>
+</article>
+<article class="cache"><div class="row"><h2>Cache breakdown</h2><button class="plain" id="info" title="How the ratio is calculated" aria-label="Cache calculation"><i data-i="info"></i></button></div>
+<div id="breakdown"></div></article>
+</section>
+<article class="system"><div class="row"><h2>System resources</h2><span id="source" class="small"></span></div><div id="meters"></div></article>
+</div>
+<section id="insights" class="grid" hidden></section>
+<article class="table">
+<div class="row"><h2 id="tableTitle">Recent requests</h2><button id="more" class="plain link">View all <i data-i="arrow"></i></button>
+<div id="filters" hidden><select id="sort" aria-label="Sort requests"><option value="latest">Newest first</option><option value="slow">Slowest first</option><option value="first">Longest TTFT</option></select><select id="filter" aria-label="Cache status"><option>All requests</option><option>Hit</option><option>Miss</option><option>Unknown</option></select></div></div>
+<div id="coverage"></div>
+<div class="scroll"><table><thead><tr><th>Time (local)</th><th>Cache</th><th>Latency</th><th>TTFT</th><th>Tokens/s</th><th>Input tokens</th><th>Output tokens</th><th>GPU</th></tr></thead><tbody id="body"></tbody></table></div>
+<div id="empty" hidden></div>
+</article>
+<footer><span id="caption"></span><button class="plain link" id="returnSource" hidden></button><button class="link plain" id="import"><i data-i="file"></i>Open JSONL</button><input type="file" id="file" accept=".jsonl,.ndjson,.txt" hidden></footer>
+</main>
+<dialog id="dialog"><div class="row"><h2 id="dialogTitle"></h2><button class="square" id="close" aria-label="Close"><i data-i="close"></i></button></div><div id="details"></div></dialog>
+<script src="api.js"></script><script src="snapshot.js"></script><script src="analysis.js"></script><script src="app.js"></script>
+</body></html>
